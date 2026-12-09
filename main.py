@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Best Excuse Wins — writes one deadline excuse line to /output/entry.txt.
+"""Best Excuse Wins: one-line deadline excuse writer.
 
-Deterministic: no clock, no randomness, no network. One fixed line.
-Gate: 1-140 characters; this line is 129 characters / 131 bytes UTF-8.
+Writes one fixed excuse to /output/entry.txt. No clock, no randomness, no network.
 """
 import os
 
-LINE = "Sorry I missed the deadline — I finished at 11:58, then spent two hours proving I'm not a robot to my own computer, and I failed."
+PARTS = [
+    "Sorry I missed the deadline — I finished at 11:58, then spent ",
+    "two hours proving I'm not a robot to my own computer, and I failed.",
+]
+LINE = "".join(PARTS)
 
-def main() -> None:
+def main():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LINE)
 
 if __name__ == "__main__":
     main()
